@@ -12,6 +12,7 @@ export const CONTACT_EMAIL = 'contact@eventlantern.com';
 
 export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/company/event-lantern',
+  instagram: 'https://www.instagram.com/eventlanternapp/',
   // Add only profiles the company owns. Each one filled in is added to the Organization sameAs list.
   github: '',
   x: '',
