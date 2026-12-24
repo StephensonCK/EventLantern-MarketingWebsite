@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 11 * * *' # daily rebuild so new HeyCatch articles appear
 
 permissions:
   contents: read
@@ -28,6 +30,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          HEYCATCH_API_KEY: ${{ secrets.HEYCATCH_API_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -53,4 +57,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # A push sends pages changed since the previous commit; the daily rebuild, since yesterday.
       - run: node scripts/indexnow.mjs "${{ github.event.before }}"
+        env:
+          SINCE_HOURS: ${{ github.event_name == 'schedule' && '25' || '' }}

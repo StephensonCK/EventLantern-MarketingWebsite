@@ -2,24 +2,21 @@
 // Usage: node scripts/indexnow.mjs <previous commit sha>. With no sha, every page is sent.
 // The key is public by design: IndexNow checks it against /<key>.txt on the site.
 import { execFileSync } from 'node:child_process';
-import { pageDates } from '../src/lib/page-dates.mjs';
 
 const host = 'eventlantern.com';
 const key = '8c2ff96bca6976b0f1d893719fbf3551';
 const before = process.argv[2];
 
-let since = 0;
+let since = process.env.SINCE_HOURS ? Date.now() - Number(process.env.SINCE_HOURS) * 3600000 : 0;
 if (before && !/^0+$/.test(before)) {
   since = Date.parse(execFileSync('git', ['show', '-s', '--format=%cI', before], { encoding: 'utf8' }).trim());
 }
 
 const sitemap = await (await fetch(`https://${host}/sitemap-0.xml`, { cache: 'no-store' })).text();
-const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
-  .map((m) => m[1])
-  .filter((url) => {
-    const dates = pageDates(new URL(url).pathname);
-    return !since || (dates && Date.parse(dates.modified) > since);
-  });
+const urlList = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+  .map(([, entry]) => ({ url: entry.match(/<loc>([^<]+)</)[1], modified: entry.match(/<lastmod>([^<]+)</)?.[1] }))
+  .filter(({ modified }) => !since || (modified && Date.parse(modified) > since))
+  .map(({ url }) => url);
 
 if (urlList.length === 0) {
   console.log('No pages changed; nothing to send.');

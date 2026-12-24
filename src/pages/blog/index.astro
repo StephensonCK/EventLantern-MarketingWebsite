@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getPosts } from '../../lib/heycatch.mjs';
+import { formatDate } from '../../lib/format-date';
+import { SITE_URL } from '../../config';
+
+const posts = await getPosts();
+const description =
+  'Practical articles for event organizers on registration, programming, sponsors, check-in and reporting, from the EventLantern team.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'EventLantern blog',
+  description,
+  url: `${SITE_URL}/blog/`,
+  publisher: { '@id': `${SITE_URL}/#organization` },
+};
+---
+
+<BaseLayout
+  title="Event Planning Blog for Organizers | EventLantern"
+  description={description}
+  breadcrumbs={[{ name: 'Blog', href: '/blog' }]}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <PageHero eyebrow="The EventLantern blog" title="Notes for running a better event." lede="Practical articles on registration, programming, sponsors, check-in and reporting." />
+
+  <section class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24" aria-label="Articles">
+    {posts.length === 0 ? (
+      <div class="max-w-xl">
+        <h2 class="text-2xl font-semibold">The first article is on its way.</h2>
+        <p class="mt-4 leading-7 text-ink-soft">
+          Until then, <a href="/resources" class="link">our free planning templates</a> are ready to download.
+        </p>
+      </div>
+    ) : (
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <li class="flex">
+            <a href={`/blog/${post.slug}/`} class="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-rule bg-paper transition-colors hover:bg-paper-deep/40">
+              {post.image && <img src={post.image} alt="" loading="lazy" decoding="async" class="aspect-[16/9] w-full border-b border-rule bg-paper-deep object-cover" />}
+              <div class="flex flex-1 flex-col p-7">
+                <p class="font-mono text-xs font-medium text-brass-text">
+                  {post.published && <><time datetime={post.published}>{formatDate(post.published)}</time> · </>}{post.readTime} min read
+                </p>
+                <h2 class="mt-3 text-2xl font-semibold leading-snug decoration-brass underline-offset-4 group-hover:underline">{post.title}</h2>
+                <p class="mt-4 leading-7 text-ink-soft">{post.excerpt}</p>
+                <span class="mt-auto self-end pt-6 text-xl text-brass-text" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  <CtaBand title="Run your next event as one." subtitle="Registration, programming, speakers, sponsors and check-in, together." />
+</BaseLayout>
