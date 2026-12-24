@@ -126,6 +126,19 @@ const orgSchema = { '@context': 'https://schema.org', '@graph': graph };
 
     <script is:inline src="https://app.rybbit.io/api/script.js?siteId=2d362e668bed" defer></script>
 
+    <!-- HeyCatch analytics. Processed by Astro (no is:inline) so the SDK is bundled. -->
+    <script>
+      import { analytics } from '@heycatch/sdk';
+
+      analytics.init({
+        projectKey: 'hck_pk_J4foJNPGnTPZ3t2qt7bO6oaGJMBjxMVK',
+        site: 'landing',
+        // Multi-page site: send each event at once so navigating away does not drop it.
+        requestBatching: false,
+        install: { framework: 'astro', frameworkVersion: '5', agent: 'claude-code' },
+      });
+    </script>
+
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     <slot name="head" />
   </head>
