@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from '../components/PageSchema.astro';
 import PageHero from '../components/PageHero.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -9,12 +10,12 @@ const faqs = [
   {
     question: 'Is EventBound the same product as EventLantern?',
     answer:
-      'Yes. EventBound is now EventLantern. The name changed; the product, your account, your event data, and your plan did not.',
+      'Yes. EventBound is now EventLantern, and only the name changed, so your account, event data, and plan stay as they were.',
   },
   {
     question: 'Do I need to do anything with my existing EventBound account?',
     answer:
-      'No. Existing accounts, event data, plans, and product access continue as usual. Sign in at app.eventlantern.com as before.',
+      'No. Your account, event data, plan, and access continue as usual, and you can sign in at app.eventlantern.com with the same details.',
   },
   {
     question: 'Why did EventBound change its name?',
@@ -29,10 +30,11 @@ const faqs = [
   description="EventBound is now EventLantern. The same event management platform, account, and data under a new name. Here is what stayed the same and where to sign in."
   breadcrumbs={[{ name: 'EventBound is now EventLantern', href: '/eventbound' }]}
 >
+  <PageSchema type="Article" headline="EventBound is now EventLantern" description="What changed with the new name and what stayed the same." />
   <PageHero
     eyebrow="Formerly EventBound"
     title="EventBound is now EventLantern."
-    lede="The name changed. The product, your account, and your data did not."
+    lede="The name changed in the move to EventLantern, but the product, your account, and your data did not."
   >
     <a href={APP_URL} class="btn btn-primary">Sign in</a>
     <a href={SIGNUP_URL} class="btn btn-ghost">Start free</a>
@@ -45,12 +47,12 @@ const faqs = [
         <ul class="rule-list mt-8 border-y border-rule">
           <li class="py-5">
             <h3 class="font-semibold">Your account and event data</h3>
-            <p class="mt-1 leading-7 text-ink-soft">Existing accounts and event data continue as usual.</p>
+            <p class="mt-1 leading-7 text-ink-soft">Your existing account and event data carry on as usual, so there is nothing for you to move or set up.</p>
           </li>
           <li class="py-5">
             <h3 class="font-semibold">Your plan and pricing</h3>
             <p class="mt-1 leading-7 text-ink-soft">
-              Plans carry over. See the current <a href="/pricing" class="link">published pricing</a>.
+              Your plan carries over under the new name, and you can check the limits and prices on the current <a href="/pricing" class="link">published pricing</a>.
             </p>
           </li>
           <li class="py-5">

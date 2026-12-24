@@ -1,0 +1,47 @@
+---
+import { matrix } from '../data/pricing';
+
+interface Props {
+  /** Background of the section behind the table, so the pinned column hides what scrolls under it. */
+  surface?: 'bg-paper' | 'bg-ivory';
+}
+const { surface = 'bg-paper' } = Astro.props;
+---
+
+<p class="mb-3 text-sm text-ink-soft sm:hidden">Swipe sideways to see every plan.</p>
+<div class="overflow-x-auto">
+  <table class="w-full min-w-[560px] text-left text-sm">
+          <thead>
+            <tr class="border-b-2 border-ink">
+              <th scope="col" class:list={['sticky left-0 py-3 pr-3 font-semibold', surface]}>Feature</th>
+              <th scope="col" class="px-4 py-3 text-center font-semibold">Free</th>
+              <th scope="col" class="px-4 py-3 text-center font-semibold">Starter</th>
+              <th scope="col" class="px-4 py-3 text-center font-semibold">Professional</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-rule">
+            {
+              matrix.map((row) => (
+                <tr>
+                  <th scope="row" class:list={['sticky left-0 w-32 py-3 pr-3 font-medium text-ink-soft sm:w-auto', surface]}>{row.feature}</th>
+                  {row.cells.map((cell) => (
+                    <td class="px-4 py-3 text-center font-mono text-[0.8rem]">
+                      {cell === true ? (
+                        <svg class="mx-auto h-4 w-4 text-brass-text" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included">
+                          <path d="M3 8.5l3.2 3L13 4.5" />
+                        </svg>
+                      ) : cell === false ? (
+                        <span class="inline-block h-px w-3 bg-ink/30 align-middle" role="img" aria-label="Not included" />
+                      ) : cell === 'link' ? (
+                        <a href="/integrations" class="link tap !font-sans text-xs">Details</a>
+                      ) : (
+                        cell
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+</div>

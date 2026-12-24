@@ -12,6 +12,12 @@ export const CONTACT_EMAIL = 'contact@eventlantern.com';
 
 export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/company/event-lantern',
+  // Add only profiles the company owns. Each one filled in is added to the Organization sameAs list.
+  github: '',
+  x: '',
+  youtube: '',
+  crunchbase: '',
+  g2: '',
 };
 
 // Contact form posts to Formspree. Paste the form ID from your Formspree dashboard

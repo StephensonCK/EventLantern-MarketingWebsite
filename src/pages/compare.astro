@@ -1,24 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageDates } from '../lib/page-dates.mjs';
 import PageHero from '../components/PageHero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import CtaBand from '../components/CtaBand.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { SIGNUP_URL, SITE_URL } from '../config';
 import { plans } from '../data/pricing';
-import { competitors, notOffered, AS_OF, TRADEMARK_NOTE } from '../data/competitors';
+import { competitors, notOffered, TRADEMARK_NOTE } from '../data/competitors';
 
-const title = 'Event Software Comparison: EventLantern vs Cvent and Bizzabo';
+const title = 'Compare Event Software: Cvent, Bizzabo, Accelevents, Swoogo';
 const description =
-  'Compare EventLantern with Cvent and Bizzabo: public pricing from free to $249/mo, month-to-month terms, and an honest look at where each platform fits.';
+  'Compare EventLantern with Cvent, Bizzabo, Accelevents, and Swoogo: public pricing from free to $249/mo and an honest look at where each platform fits.';
 
 const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: title,
+  headline: title,
+  author: { '@type': 'Organization', name: 'EventLantern', url: SITE_URL },
+  datePublished: pageDates('/compare')?.published,
   description,
   url: `${SITE_URL}/compare`,
-  dateModified: '2026-10-20',
+  dateModified: pageDates('/compare')?.modified,
   isPartOf: { '@id': `${SITE_URL}/#website` },
   mainEntity: {
     '@type': 'ItemList',
@@ -38,7 +42,7 @@ const pageSchema = {
   <PageHero
     eyebrow="Compare platforms"
     title="How EventLantern compares."
-    lede="Three ways to run a conference: EventLantern, Cvent, and Bizzabo. Here is how pricing and fit differ, including what EventLantern does not do."
+    lede="EventLantern next to Cvent, Bizzabo, Accelevents, and Swoogo. Here is how pricing and fit differ, including what EventLantern does not do."
   >
     <a href={SIGNUP_URL} class="btn btn-primary">Start free</a>
     <a href="/pricing" class="btn btn-ghost">See pricing</a>
@@ -48,15 +52,14 @@ const pageSchema = {
     <div class="mx-auto max-w-7xl px-5 sm:px-8">
       <p class="lead max-w-3xl" data-reveal>
         EventLantern publishes its prices, bills month to month, and starts free. The platforms below are established vendors built for larger
-        or more customized programs. Information about them is from public sources as of {AS_OF}.
+        or more customized programs. Information about them is from public sources, dated on each comparison page.
       </p>
 
       <div class="mt-14 grid gap-px border border-rule bg-rule md:grid-cols-3">
         {
           plans.map((plan, i) => (
             <div class="bg-ivory p-8" data-reveal style={`--i:${i}`}>
-              <p class="eyebrow">EventLantern</p>
-              <h3 class="mt-2 text-lg font-semibold">{plan.name}</h3>
+              <h2 class="text-lg font-semibold">{plan.name}</h2>
               <p class="mt-3 text-4xl font-semibold tracking-tight">
                 {plan.price}<span class="text-base font-normal text-ink-soft">{plan.period}</span>
               </p>
@@ -96,7 +99,7 @@ const pageSchema = {
               </dl>
               <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
                 <a href={c.versusHref} class="link">EventLantern vs {c.name}</a>
-                <a href={c.alternativeHref} class="link">{c.name} alternative</a>
+                {c.alternativeHref && <a href={c.alternativeHref} class="link">{c.name} alternative</a>}
               </div>
             </article>
           ))

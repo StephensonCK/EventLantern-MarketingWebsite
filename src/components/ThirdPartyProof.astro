@@ -1,0 +1,18 @@
+---
+import { thirdParty } from '../data/proof';
+---
+
+{
+  thirdParty.length > 0 && (
+    <section class="border-t border-rule py-10" aria-label="Reviews and mentions">
+      <ul class="mx-auto flex max-w-7xl flex-wrap gap-x-10 gap-y-3 px-5 sm:px-8">
+        {thirdParty.map((item) => (
+          <li>
+            <a href={item.href} class="link" rel="noopener noreferrer" target="_blank">{item.source}</a>
+            <span class="text-ink-soft"> {item.detail} · {item.date}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

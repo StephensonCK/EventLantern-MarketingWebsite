@@ -1,7 +1,7 @@
 export const plans = [
-  { name: 'Free', price: '$0', period: '', description: 'Get started with no credit card.', note: 'One active event, up to 50 attendees.' },
-  { name: 'Starter', price: '$49', period: '/mo', description: 'Small to mid-size events.', note: 'Three events, up to 500 attendees each.' },
-  { name: 'Professional', price: '$249', period: '/mo', description: 'Several events at scale.', note: 'Unlimited events, up to 5,000 attendees each.', featured: true },
+  { name: 'Free', price: '$0', period: '', description: 'Get started with no credit card.', note: 'One active event, up to 50 attendees.', unlocks: 'Includes scheduling, speakers, QR check-in, badges, and an attendee portal.' },
+  { name: 'Starter', price: '$49', period: '/mo', description: 'Small to mid-size events.', note: 'Three events, up to 500 attendees each.', unlocks: 'Adds paid registration through Stripe, promo codes, engagement scoring, and session trends.' },
+  { name: 'Professional', price: '$249', period: '/mo', description: 'Several events at scale.', note: 'Unlimited events, up to 5,000 attendees each.', unlocks: 'Adds sponsor and exhibitor management, lead capture, email campaigns, and priority support.', featured: true },
 ];
 
 export type Cell = boolean | string | 'link';

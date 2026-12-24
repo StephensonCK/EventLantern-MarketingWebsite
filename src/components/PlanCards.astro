@@ -1,0 +1,42 @@
+---
+import { SIGNUP_URL } from '../config';
+import { plans } from '../data/pricing';
+
+interface Props {
+  /** Keeps the heading order right: h2 on /pricing, h3 under the home page's section heading. */
+  heading?: 'h2' | 'h3';
+}
+const { heading: Heading = 'h3' } = Astro.props;
+---
+
+<div class="grid border-y border-rule md:grid-cols-[1fr_1fr_1.35fr] md:divide-x md:divide-rule">
+  {
+    plans.map((plan, i) => (
+      <div
+        class:list={['relative flex flex-col p-8 sm:p-10', i > 0 && 'border-t border-rule md:border-t-0', plan.featured && 'bg-paper']}
+        data-reveal
+        style={`--i:${i}`}
+      >
+        {plan.featured && <span class="absolute inset-x-0 top-0 h-1 bg-brass" aria-hidden="true" />}
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Heading class="text-xl font-semibold">{plan.name}</Heading>
+          {plan.featured && (
+            <span class="rounded-full border border-brass px-2.5 py-0.5 font-mono text-xs font-medium text-brass-text">Recommended</span>
+          )}
+        </div>
+        <p class="mt-5 font-mono text-5xl font-medium tracking-tight">
+          {plan.price}<span class="text-lg text-ink-soft">{plan.period}</span>
+        </p>
+        <p class="mt-4 font-semibold">{plan.description}</p>
+        <p class="mt-1 text-ink-soft">{plan.note}</p>
+        <p class="mb-8 mt-3 text-sm leading-6 text-ink-soft">{plan.unlocks}</p>
+        <a href={SIGNUP_URL} class:list={['btn mt-auto self-start', plan.featured ? 'btn-primary' : 'btn-ghost']}>
+          {plan.price === '$0' ? 'Start free' : `Choose ${plan.name}`}
+        </a>
+        <p class="mt-3 text-sm text-ink-soft">
+          {plan.price === '$0' ? 'No credit card · No sales call' : 'Start free, upgrade when you need it.'}
+        </p>
+      </div>
+    ))
+  }
+</div>

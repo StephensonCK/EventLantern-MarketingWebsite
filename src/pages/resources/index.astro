@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageSchema from '../../components/PageSchema.astro';
 import { resources } from '../../data/resources';
 ---
 
-<BaseLayout title="Free Event Planning Templates & Checklists | EventLantern" description="Free event planning resources: a conference run-of-show template, sponsor deliverables tracker, and event check-in checklist. Editable downloads, no signup required." breadcrumbs={[{ name: 'Resources', href: '/resources' }]}>
+<BaseLayout title="Free Event Planning Templates & Checklists | EventLantern" description="Free event planning downloads: a conference run-of-show template, a sponsor deliverables tracker, and an event check-in checklist. No signup required." breadcrumbs={[{ name: 'Resources', href: '/resources' }]}>
+  <PageSchema type="CollectionPage" headline="Event planning resources" description="Free templates and checklists for event teams." />
   <section class="hero-stage on-dark">
     <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
       <p class="eyebrow">The organizer's toolkit</p>

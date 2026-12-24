@@ -1,0 +1,30 @@
+---
+// Top-level JSON-LD for pages that otherwise only carry the site-wide Organization graph.
+import { SITE_URL } from '../config';
+import { pageDates } from '../lib/page-dates.mjs';
+
+interface Props {
+  type: 'Article' | 'CollectionPage' | 'ContactPage' | 'SoftwareApplication';
+  headline: string;
+  description: string;
+}
+const { type, headline, description } = Astro.props;
+const path = Astro.url.pathname;
+const dates = pageDates(path);
+const organization = { '@type': 'Organization', name: 'EventLantern', url: SITE_URL };
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': type,
+  name: type === 'SoftwareApplication' ? 'EventLantern' : headline,
+  headline,
+  description,
+  url: new URL(path, SITE_URL).toString(),
+  author: organization,
+  publisher: organization,
+  ...(type === 'SoftwareApplication' ? { applicationCategory: 'BusinessApplication', operatingSystem: 'Web' } : {}),
+  ...(dates ? { datePublished: dates.published, dateModified: dates.modified } : {}),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

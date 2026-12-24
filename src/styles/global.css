@@ -83,6 +83,12 @@
     letter-spacing: -0.035em;
   }
 
+  /* The home headline is a full sentence, so it runs smaller than .display to keep the CTA in view. */
+  .display.hero-headline {
+    font-size: clamp(2.125rem, 4.2vw, 3.5rem);
+    line-height: 1.1;
+  }
+
   .h-section {
     font-weight: 650;
     font-size: clamp(2rem, 4.4vw, 3.25rem);
@@ -176,6 +182,21 @@
     transition: text-decoration-color 160ms ease;
     font-weight: 600;
   }
+  /* Touch screens: give standalone links and summaries a 44px target without changing the layout on desktop. */
+  @media (pointer: coarse), (max-width: 639px) {
+    .btn,
+    .tap,
+    a.link:not(p a),
+    summary {
+      min-height: 2.75rem;
+    }
+    .tap,
+    a.link:not(p a) {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
   .link:hover {
     text-decoration-color: var(--color-ink);
   }

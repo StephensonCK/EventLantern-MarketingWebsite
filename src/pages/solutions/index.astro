@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageSchema from '../../components/PageSchema.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { solutions } from '../../data/solutions';
@@ -19,9 +20,10 @@ const summaries: Record<string, { category: string; text: string }> = {
 
 <BaseLayout
   title="Event Management Solutions | EventLantern"
-  description="Explore EventLantern by what you need to run: conference management, registration and ticketing, virtual and hybrid events, sponsors and exhibitors, check-in, and event websites."
+  description="Find EventLantern tools by job: conference management, registration and ticketing, virtual events, sponsors and exhibitors, check-in, and event websites."
   breadcrumbs={[{ name: 'Solutions', href: '/solutions' }]}
 >
+  <PageSchema type="CollectionPage" headline="Event management solutions" description="EventLantern tools grouped by what you need to run." />
   <PageHero
     eyebrow="Solutions"
     title="Event management, by what you need to run."

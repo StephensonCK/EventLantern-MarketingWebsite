@@ -5,6 +5,11 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import CtaBand from '../components/CtaBand.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import Words from '../components/Words.astro';
+import PlanCards from '../components/PlanCards.astro';
+import PlanMatrix from '../components/PlanMatrix.astro';
+import UsageProof from '../components/UsageProof.astro';
+import Testimonials from '../components/Testimonials.astro';
+import ThirdPartyProof from '../components/ThirdPartyProof.astro';
 import { Image } from 'astro:assets';
 import dashboardShot from '../assets/product/dashboard.png';
 import scheduleShot from '../assets/product/schedule.png';
@@ -12,7 +17,6 @@ import sponsorsShot from '../assets/product/sponsors.png';
 import eventWebsiteShot from '../assets/product/event-website.png';
 import type { LogoName } from '../lib/logos';
 import { SIGNUP_URL } from '../config';
-import { plans, matrix } from '../data/pricing';
 
 const tools: { name: string; logo: LogoName }[] = [
   { name: 'Zoom', logo: 'zoom' },
@@ -87,7 +91,7 @@ const appSchema = {
 
 <BaseLayout
   title="Event Management Software | EventLantern"
-  description="Event management software for conferences, workshops, and meetups: registration, ticketing, scheduling, speakers, sponsors, QR check-in, and analytics in one place. Free plan, published pricing."
+  description="Event management software for conferences, workshops, and meetups: registration, scheduling, sponsors, check-in, and analytics. Free plan, published prices."
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(appSchema)} />
 
@@ -98,20 +102,25 @@ const appSchema = {
         <div class="grid items-end gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
           <div>
             <p class="eyebrow hero-enter">Event management, brought into focus</p>
-            <h1 class="display mt-5">
-              <Words text="See the whole event." /><br />
-              <span class="text-brass-glow"><Words text="Run it as one." start={4} /></span>
+            <h1 class="display hero-headline mt-5">
+              <Words text="Event management software for people who run events all year." />
             </h1>
+            <p class="hero-enter hero-enter-3 mt-6 text-xl font-semibold text-brass-glow sm:text-2xl">See the whole event. Run it as one.</p>
           </div>
           <div class="hero-enter hero-enter-3 lg:pb-1">
             <p class="lead max-w-lg">
-              Plan the program, welcome attendees, work with partners, and see what happened. One place to run the whole event.
+              Built for solo event managers, event teams, and nonprofit conference organizers. Plan the program, welcome attendees, work with partners, and see what happened.
             </p>
             <div class="mt-7 flex flex-wrap items-center gap-5">
               <a href={SIGNUP_URL} class="btn btn-primary">Start free</a>
               <a href="#features" class="link !text-ivory">See it in action <span aria-hidden="true">↗</span></a>
             </div>
             <p class="mt-4 font-mono text-xs text-ivory/65">No credit card · No sales call</p>
+            <p class="mt-5 max-w-lg border-t border-ivory/15 pt-4 text-sm leading-6 text-ivory/85">
+              Per-ticket platforms take a cut of every ticket. We take none: you pay Stripe's standard fee,
+              <a href="#pricing" class="link">published here</a>.
+            </p>
+            <UsageProof />
           </div>
         </div>
 
@@ -153,6 +162,7 @@ const appSchema = {
         <p class="eyebrow">Why EventLantern</p>
         <h2 class="h-section mt-3">The details belong together.</h2>
         <p class="lead mt-5 max-w-2xl">A registration changes the attendee list. A session shapes the schedule. A sponsor needs more than a logo. See the connections without hunting through separate tools.</p>
+        <p class="mt-5 max-w-2xl text-lg leading-8 text-ink-soft">Running events all year, not just one? Keep every event in one account and one dashboard. Starter covers three events; Professional is unlimited. Your attendee list is yours to filter and export.</p>
       </div>
       <a href="/why" class="link mb-2 shrink-0">Why we built it this way <span aria-hidden="true">↗</span></a>
     </div>
@@ -285,29 +295,13 @@ const appSchema = {
         subtitle="Start free. Move up when your event needs it. Published prices, month to month."
       />
 
-      <div class="mt-14 grid border-y border-rule md:grid-cols-[1fr_1fr_1.35fr] md:divide-x md:divide-rule">
-        {
-          plans.map((plan, i) => (
-            <div
-              class:list={['relative flex flex-col p-8 sm:p-10', i > 0 && 'border-t border-rule md:border-t-0', plan.featured && 'bg-paper']}
-              data-reveal
-              style={`--i:${i}`}
-            >
-              {plan.featured && (
-                <span class="absolute inset-x-0 top-0 h-1 bg-brass" aria-hidden="true" />
-              )}
-              <h3 class="text-xl font-semibold">{plan.name}</h3>
-              <p class="mt-5 font-mono text-5xl font-medium tracking-tight">
-                {plan.price}<span class="text-lg text-ink-soft">{plan.period}</span>
-              </p>
-              <p class="mt-4 font-semibold">{plan.description}</p>
-              <p class="mt-1 text-ink-soft">{plan.note}</p>
-              <a href={SIGNUP_URL} class:list={['btn mt-8 self-start', plan.featured ? 'btn-primary' : 'btn-ghost']}>
-                {plan.price === '$0' ? 'Start free' : `Choose ${plan.name}`}
-              </a>
-            </div>
-          ))
-        }
+      <p class="mt-14 max-w-3xl text-lg font-semibold" data-reveal>
+        Some enterprise platforms start at $7,500 per event. Starter is $49 a month, month to month. Cancel anytime.
+        <a href="/eventlantern-vs-accelevents" class="link text-base">See the comparison</a>
+      </p>
+
+      <div class="mt-8">
+        <PlanCards />
       </div>
 
       <details class="group mt-14 border-b border-rule pb-4" data-reveal>
@@ -316,42 +310,9 @@ const appSchema = {
           <span class="font-mono text-sm text-brass-text group-open:hidden">Show</span>
           <span class="hidden font-mono text-sm text-brass-text group-open:inline">Hide</span>
         </summary>
-        <div class="mt-6 overflow-x-auto">
-          <table class="w-full min-w-[560px] text-left text-sm">
-            <thead>
-              <tr class="border-b-2 border-ink">
-                <th scope="col" class="py-3 pr-4 font-semibold">Feature</th>
-                <th scope="col" class="px-4 py-3 text-center font-semibold">Free</th>
-                <th scope="col" class="px-4 py-3 text-center font-semibold">Starter</th>
-                <th scope="col" class="px-4 py-3 text-center font-semibold">Professional</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-rule">
-              {
-                matrix.map((row) => (
-                  <tr>
-                    <th scope="row" class="py-3 pr-4 font-medium text-ink-soft">{row.feature}</th>
-                    {row.cells.map((cell) => (
-                      <td class="px-4 py-3 text-center font-mono text-[0.8rem]">
-                        {cell === true ? (
-                          <svg class="mx-auto h-4 w-4 text-brass-text" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included">
-                            <path d="M3 8.5l3.2 3L13 4.5" />
-                          </svg>
-                        ) : cell === false ? (
-                          <span class="inline-block h-px w-3 bg-ink/30 align-middle" role="img" aria-label="Not included" />
-                        ) : cell === 'link' ? (
-                          <a href="/integrations" class="link !font-sans text-xs">Details</a>
-                        ) : (
-                          cell
-                        )}
-                      </td>
-                    ))}
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
+        <div class="mt-6">
+        <PlanMatrix surface="bg-ivory" />
+      </div>
       </details>
 
       <p class="mt-8">
@@ -362,6 +323,9 @@ const appSchema = {
       </p>
     </div>
   </section>
+
+  <Testimonials />
+  <ThirdPartyProof />
 
   <!-- Security -->
   <section class="border-y border-rule bg-paper-deep py-24 sm:py-28">

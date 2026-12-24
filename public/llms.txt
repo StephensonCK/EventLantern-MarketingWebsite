@@ -7,6 +7,7 @@ Key facts:
 - Paid registration runs through Stripe Connect. Standard Stripe fees (2.9% + $0.30 per card transaction) go to Stripe; EventLantern adds no markup.
 - Virtual, hybrid, and in-person events are supported on every plan. Zoom and Microsoft Teams integrations are on every plan; HubSpot, Salesforce, Twilio, Slack, Mailchimp, SendGrid, and Zapier are on Professional.
 - No credit card or sales call is required to start.
+- Built for people running recurring or multi-event programs. Not offered: SSO, API access, a native event app, or events above 5,000 attendees.
 
 ## Product
 
@@ -14,6 +15,12 @@ Key facts:
 - [Pricing](https://eventlantern.com/pricing): Plan prices, limits, and a feature-by-feature comparison of Free, Starter, and Professional.
 - [Integrations](https://eventlantern.com/integrations): Zoom, Microsoft Teams, HubSpot, Salesforce, Twilio, Slack, Mailchimp, SendGrid, and Zapier, with what each does and which plan includes it.
 - [Security](https://eventlantern.com/security): Row-level data isolation, zero-trust architecture, secure portals, audit trails, and PCI-compliant payments through Stripe.
+
+## Comparisons
+
+- [Compare platforms](https://eventlantern.com/compare): How EventLantern pricing and fit differ from Cvent, Bizzabo, Accelevents, and Swoogo.
+- [EventLantern vs Accelevents](https://eventlantern.com/eventlantern-vs-accelevents): Published pricing, add-ons, and where each fits, as of December 2026.
+- [EventLantern vs Swoogo](https://eventlantern.com/eventlantern-vs-swoogo): Published pricing, limits, and where each fits, as of December 2026.
 
 ## Solutions
 

@@ -32,6 +32,9 @@ src/
   data/
     pricing.ts       Plans and the plan comparison matrix
     solutions.ts     Content for the /solutions/* landing pages
+    proof.ts         Testimonials, founder, usage figure, and reviews (hidden until filled in)
+  lib/page-dates.mjs Sitemap and structured-data dates, read from git history
+scripts/indexnow.mjs Pings IndexNow with changed pages after each deploy
   pages/             One file per route (index, why, pricing, integrations, security,
                      about, contact, eventbound, 404, solutions/)
   components/        Nav, Footer, PageHero, CtaBand, FaqAccordion, Flame, Embers, ...

@@ -1,0 +1,19 @@
+---
+import VersusPage from '../components/VersusPage.astro';
+import { rows, sources, whereTheyFit, faqs, AS_OF, TRADEMARK_NOTE } from '../data/comparison-swoogo';
+---
+
+<VersusPage
+  competitor="Swoogo"
+  path="/eventlantern-vs-swoogo"
+  title="EventLantern vs Swoogo: Pricing & Fit Compared"
+  description="EventLantern vs Swoogo: $49 and $249 per month versus $11,800 per year, free plan, limits, and where each platform fits. Dated and sourced."
+  lede="Both run registration and event websites. They differ in what you pay, how you sign up, and the scale each is built for."
+  summary={`Swoogo lists its Professional plan at $11,800 per year. EventLantern is $0, $49, or $249 per month, month to month. Swoogo details below are from its public pricing page as of ${AS_OF}.`}
+  asOf={AS_OF}
+  trademarkNote={TRADEMARK_NOTE}
+  rows={rows}
+  sources={sources}
+  whereTheyFit={whereTheyFit}
+  faqs={faqs}
+/>

@@ -1,0 +1,20 @@
+---
+import { usage, testimonials } from '../data/proof';
+---
+
+{
+  usage && (
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      {testimonials.length > 0 && (
+        <div class="flex -space-x-2" aria-hidden="true">
+          {testimonials.slice(0, 5).map((t) => (
+            <img src={t.photo} alt="" width="32" height="32" class="h-8 w-8 rounded-full border-2 border-ink object-cover" />
+          ))}
+        </div>
+      )}
+      <p class="text-sm text-ivory/85">
+        <span class="font-semibold text-ivory">{usage.figure}</span> {usage.label}, as of {usage.asOf}
+      </p>
+    </div>
+  )
+}

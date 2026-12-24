@@ -1,0 +1,110 @@
+---
+// Head-to-head page layout for a competitor whose facts live in a comparison-*.ts file.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import SectionHeader from './SectionHeader.astro';
+import FaqAccordion from './FaqAccordion.astro';
+import CtaBand from './CtaBand.astro';
+import LeadForm from './LeadForm.astro';
+import ComparisonTable from './ComparisonTable.astro';
+import { SIGNUP_URL, SITE_URL } from '../config';
+import type { Row, Source } from '../data/comparison-cvent';
+
+interface Props {
+  competitor: string;
+  path: string;
+  title: string;
+  description: string;
+  lede: string;
+  summary: string;
+  asOf: string;
+  trademarkNote: string;
+  rows: Row[];
+  sources: Source[];
+  whereTheyFit: { title: string; body: string }[];
+  faqs: { question: string; answer: string }[];
+}
+const { competitor, path, title, description, lede, summary, asOf, trademarkNote, rows, sources, whereTheyFit, faqs } = Astro.props;
+const name = `EventLantern vs ${competitor}`;
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: `${SITE_URL}${path}`,
+  dateModified: '2026-12-23',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: { '@type': 'SoftwareApplication', name: 'EventLantern', applicationCategory: 'BusinessApplication' },
+};
+
+const chooseEventLantern = [
+  'You want to see the price before talking to sales.',
+  'You want to pay month to month instead of per event or per year.',
+  'You run recurring or multi-event programs, up to 5,000 attendees per event.',
+  'You want to start the same day, free.',
+];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={[{ name, href: path }]}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+
+  <PageHero eyebrow={name} title={`${name}, side by side.`} lede={lede}>
+    <a href={SIGNUP_URL} class="btn btn-primary">Start free</a>
+    <a href="/pricing" class="btn btn-ghost">See pricing</a>
+  </PageHero>
+
+  <section class="py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <p class="lead max-w-3xl" data-reveal>{summary}</p>
+      <ComparisonTable rows={rows} sources={sources} asOf={asOf} competitor={competitor} />
+    </div>
+  </section>
+
+  <section class="border-y border-rule bg-paper py-20 sm:py-24">
+    <div class="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow">Choose EventLantern if</p>
+        <ul class="rule-list mt-6 border-y border-rule">
+          {chooseEventLantern.map((item) => <li class="py-4 leading-7">{item}</li>)}
+        </ul>
+        <p class="mt-6 leading-7 text-ink-soft">
+          Not for you if you run one free meetup a year. A free-ticket marketplace may serve you better.
+        </p>
+      </div>
+      <div data-reveal>
+        <p class="eyebrow">Choose {competitor} if</p>
+        <ul class="rule-list mt-6 border-y border-rule">
+          {whereTheyFit.map((item) => (
+            <li class="py-4 leading-7">
+              <span class="font-semibold">{item.title}.</span> <span class="text-ink-soft">{item.body}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <SectionHeader eyebrow="Questions" title={`${name}, answered.`} />
+      <FaqAccordion items={faqs} />
+      <p class="mt-8" data-reveal>
+        <a href="/compare" class="link">See every comparison</a>
+      </p>
+    </div>
+  </section>
+
+  <LeadForm
+    source={path}
+    heading={`Coming from ${competitor}? Tell us about your event.`}
+    intro="Share your event size and what you use today. We will reply on business days with an honest view of whether EventLantern fits."
+    buttonLabel="Send"
+  />
+
+  <CtaBand title="See your whole event in one place." subtitle="Create your first event without a sales call or a credit card." />
+
+  <section class="border-t border-rule py-8">
+    <p class="mx-auto max-w-7xl px-5 text-xs leading-5 text-ink-soft sm:px-8">{trademarkNote}</p>
+  </section>
+</BaseLayout>

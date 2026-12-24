@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from '../components/PageSchema.astro';
 import PageHero from '../components/PageHero.astro';
 import { FORMSPREE_ID, CONTACT_EMAIL } from '../config';
 
@@ -13,10 +14,11 @@ const field =
   breadcrumbs={[{ name: 'Contact', href: '/contact' }]}
   description="Get in touch with the EventLantern team. Questions about event management, demos, or pricing, we would love to hear from you."
 >
+  <PageSchema type="ContactPage" headline="Contact EventLantern" description="Questions about events, demos, pricing, and support." />
   <PageHero
     eyebrow="Contact"
     title="Say hello."
-    lede="Have a question, need a demo, or want to learn more? Write to us. We reply on business days."
+    lede="Write to us if you have a question about your event, want a demo, or need help with your account, and we will reply on business days."
   />
 
   <section class="py-20 sm:py-24">
@@ -24,12 +26,12 @@ const field =
       <div class="lg:col-span-5" data-reveal>
         <h2 class="text-2xl font-semibold">Send us a message</h2>
         <p class="mt-3 max-w-sm leading-7 text-ink-soft">
-          Tell us a little about your event and what you are trying to do. Prefer email? Write to
+          It helps to know your event date, how many attendees you expect, and what you use to manage it today. If you would rather use your own email, you can write to us at
           <a href={`mailto:${CONTACT_EMAIL}`} class="link">{CONTACT_EMAIL}</a>.
         </p>
         <p class="mt-8 font-mono text-sm text-brass-text">Looking for EventBound?</p>
         <p class="mt-1 max-w-sm text-sm leading-6 text-ink-soft">
-          You are in the right place. EventBound is now EventLantern. Same product, clearer identity.
+          You are in the right place, because EventBound is now EventLantern and your account and event data are unchanged.
         </p>
       </div>
 

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from '../components/PageSchema.astro';
 import PageHero from '../components/PageHero.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -204,10 +205,11 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Event Software Integrations: Zoom, Teams, HubSpot | EventLantern"
+  title="Event Software Integrations: Zoom, HubSpot | EventLantern"
   breadcrumbs={[{ name: 'Integrations', href: '/integrations' }]}
   description="Connect EventLantern with Zoom, Microsoft Teams, HubSpot, Salesforce, Slack, Twilio, Mailchimp, SendGrid, and Zapier."
 >
+  <PageSchema type="SoftwareApplication" headline="EventLantern integrations" description="Zoom, Microsoft Teams, HubSpot, Salesforce, Slack, Twilio, Mailchimp, SendGrid, and Zapier." />
   <PageHero
     eyebrow="Integrations"
     title="Connect your event stack."

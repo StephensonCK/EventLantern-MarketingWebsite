@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from '../components/PageSchema.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -12,7 +13,7 @@ const beliefs = [
   },
   {
     title: 'Setup in minutes',
-    body: 'No mandatory sales call, no onboarding cycle. Sign up, create your event, and start building the agenda.',
+    body: 'There is no mandatory sales call or onboarding cycle, so you can sign up and start building the agenda right away.',
   },
   {
     title: 'Clear from the first screen',
@@ -21,20 +22,20 @@ const beliefs = [
 ];
 
 const approach = [
-  { need: 'Setup time', answer: 'Minutes. Start immediately.' },
-  { need: 'Pricing', answer: 'Public pricing, no surprises.' },
-  { need: 'Free plan', answer: '50 attendees, no credit card.' },
-  { need: 'Integrations', answer: 'Zoom and Microsoft Teams on every plan. The rest on Professional.' },
-  { need: 'Contract length', answer: 'Month to month, cancel anytime.' },
-  { need: 'On a phone', answer: 'Designed to work comfortably on mobile.' },
-  { need: 'Support', answer: 'Email on every plan, priority on Professional.' },
-  { need: 'Platform fees', answer: 'No EventLantern markup on ticket processing.' },
+  { need: 'Setup time', answer: 'You can sign up and create your first event in minutes.' },
+  { need: 'Pricing', answer: 'Every plan and limit is published, so you know the cost before you start.' },
+  { need: 'Free plan', answer: 'The free plan covers one active event with up to 50 attendees, with no credit card.' },
+  { need: 'Integrations', answer: 'Zoom and Microsoft Teams are on every plan, and the other integrations are on Professional.' },
+  { need: 'Contract length', answer: 'Paid plans run month to month, and you can cancel anytime.' },
+  { need: 'On a phone', answer: 'Organizers and attendees can use EventLantern comfortably in a phone browser.' },
+  { need: 'Support', answer: 'Email support comes with every plan, and Professional adds priority support.' },
+  { need: 'Platform fees', answer: 'EventLantern adds no markup on ticket processing, so you pay only the standard Stripe fee.' },
 ];
 
 const modern = [
   {
     title: 'Launch in minutes',
-    body: 'No implementation consultants. Create your event and start selling tickets the same day.',
+    body: 'You do not need implementation consultants, because you can create your event and start selling tickets the same day.',
   },
   {
     title: 'Everything included',
@@ -42,7 +43,7 @@ const modern = [
   },
   {
     title: 'Made for how events run now',
-    body: 'Fast, mobile-friendly, and intuitive for both organizers and attendees.',
+    body: 'Organizers and attendees get pages that load fast, work on a phone, and make sense the first time.',
   },
 ];
 ---
@@ -52,6 +53,7 @@ const modern = [
   breadcrumbs={[{ name: 'Why EventLantern', href: '/why' }]}
   description="Full event capability, far less platform. Published pricing, setup in minutes, one connected dashboard, and no markup on ticket processing."
 >
+  <PageSchema type="Article" headline="Why EventLantern" description="Full event capability with published pricing and one connected dashboard." />
   <PageHero
     eyebrow="Why EventLantern"
     title="Full event capability. Far less platform."

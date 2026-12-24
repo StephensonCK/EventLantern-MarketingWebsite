@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { resources } from '../../data/resources';
 import { SITE_URL } from '../../config';
+import { pageDates } from '../../lib/page-dates.mjs';
 
 export function getStaticPaths() {
   return resources.map((resource) => ({ params: { slug: resource.slug }, props: { resource } }));
@@ -15,6 +16,8 @@ const schema = {
   mainEntityOfPage: `${SITE_URL}/resources/${resource.slug}/`,
   author: { '@type': 'Organization', name: 'EventLantern', url: SITE_URL },
   publisher: { '@id': `${SITE_URL}/#organization` },
+  datePublished: pageDates(`/resources/${resource.slug}/`)?.published,
+  dateModified: pageDates(`/resources/${resource.slug}/`)?.modified,
 };
 ---
 
@@ -43,7 +46,7 @@ const schema = {
       <nav aria-label="Guide contents" class="lg:sticky lg:top-28">
         <p class="eyebrow">In this guide</p>
         <ul class="mt-5 space-y-4 text-sm leading-6">
-          <li><a href="#template-preview" class="text-ink-soft hover:text-brass-text">Inside the template</a></li>
+          <li><a href="#template-preview" class="text-ink-soft hover:text-brass-text">What is inside the template?</a></li>
           {resource.sections.map((section, index) => <li><a href={`#${section.id}`} class="text-ink-soft hover:text-brass-text">{index + 1}. {section.title}</a></li>)}
         </ul>
       </nav>
@@ -51,7 +54,7 @@ const schema = {
     <article class="min-w-0">
       <section id="template-preview" class="scroll-mt-24">
         <p class="eyebrow">Ready to edit</p>
-        <h2 class="mt-3 text-3xl font-semibold">Inside the template</h2>
+        <h2 class="mt-3 text-3xl font-semibold">What is inside the template?</h2>
         <p class="mt-5 leading-8 text-ink-soft">{resource.setup}</p>
         <p class="mt-4 text-sm leading-7 text-ink-soft">Open the CSV in your spreadsheet app, then save it as a workbook or Google Sheet to add filters, dropdowns, or formatting. CSV files contain the data only.</p>
         <div class="mt-7 overflow-x-auto rounded-xl border border-rule bg-paper" role="region" aria-label="Template preview table" tabindex="0">

@@ -17,7 +17,7 @@ const { title, description, noindex = false, breadcrumbs = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE_URL);
 const ogImage = new URL('/og-image.png', Astro.site ?? SITE_URL);
 
-const sameAs = SOCIAL.linkedin ? [SOCIAL.linkedin] : [];
+const sameAs = Object.values(SOCIAL).filter(Boolean);
 
 // One @graph so search engines see the organization and the site as connected entities.
 // alternateName carries the former brand so searches for "EventBound" resolve to this entity.
@@ -66,6 +66,7 @@ const orgSchema = { '@context': 'https://schema.org', '@graph': graph };
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="EventLantern" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       name="robots"
       content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}

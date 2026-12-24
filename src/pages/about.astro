@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from '../components/PageSchema.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import CtaBand from '../components/CtaBand.astro';
+import FounderNote from '../components/FounderNote.astro';
 
 const values = [
   {
@@ -43,6 +45,7 @@ const values = [
   breadcrumbs={[{ name: 'About', href: '/about' }]}
   description="EventLantern exists to make event management transparent, affordable, and clear. Learn about our mission, our values, and our name."
 >
+  <PageSchema type="Article" headline="About EventLantern" description="Why EventLantern exists and what it stands for." />
   <PageHero
     eyebrow="About"
     title="Events deserve better tools."
@@ -68,6 +71,8 @@ const values = [
       </div>
     </div>
   </section>
+
+  <FounderNote />
 
   <section class="on-dark relative overflow-hidden bg-ink py-24 text-ivory sm:py-28">
     <div class="flame-glow pointer-events-none absolute -right-32 -top-32 h-[34rem] w-[34rem] opacity-50" aria-hidden="true"></div>
@@ -97,6 +102,9 @@ const values = [
         title="What we stand for"
         subtitle="These are not aspirational posters on a wall. They are how we make every decision."
       />
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-ink-soft" data-reveal>
+        EventLantern is built for people running recurring or multi-event programs. If you run one free meetup a year, a free-ticket marketplace may serve you better.
+      </p>
       <div class="mt-14 grid gap-x-16 gap-y-12 md:grid-cols-2">
         {
           values.map((value, i) => (

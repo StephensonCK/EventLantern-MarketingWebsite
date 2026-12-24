@@ -1,0 +1,28 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import { testimonials } from '../data/proof';
+---
+
+{
+  testimonials.length > 0 && (
+    <section class="border-t border-rule py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeader eyebrow="Organizers" title="In their words." />
+        <div class="mt-14 grid gap-10 md:grid-cols-3">
+          {testimonials.map((t, i) => (
+            <figure class="border-t-2 border-ink pt-6" data-reveal style={`--i:${i % 3}`}>
+              <blockquote class="text-lg leading-8">“{t.quote}”</blockquote>
+              <figcaption class="mt-5 flex items-center gap-3">
+                <img src={t.photo} alt="" width="48" height="48" loading="lazy" class="h-12 w-12 rounded-full object-cover" />
+                <span>
+                  <span class="block font-semibold">{t.firstName}</span>
+                  <span class="block text-sm text-ink-soft">{t.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
