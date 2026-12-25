@@ -9,6 +9,7 @@ const links = [
   { label: 'Company', href: '/about' },
 ];
 const moreLinks = [
+  { label: 'Case studies', href: '/company/case-studies' },
   { label: 'Blog', href: '/blog' },
   { label: 'Why EventLantern', href: '/why' },
   { label: 'Integrations', href: '/integrations' },
@@ -16,7 +17,7 @@ const moreLinks = [
   { label: 'Contact', href: '/contact' },
 ];
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => href === '/#features' ? path === '/' : ['/solutions', '/resources'].includes(href) ? path.startsWith(href) : href === '/about' ? ['/about', '/why', '/security'].includes(path) : path === href;
+const isCurrent = (href: string) => href === '/#features' ? path === '/' : ['/solutions', '/resources'].includes(href) ? path.startsWith(href) : href === '/about' ? (['/about', '/why', '/security'].includes(path) || /^\/(company\/)?case-studies/.test(path)) : path === href;
 ---
 
 <header class="sticky top-0 z-40 border-b border-rule/70 bg-ivory/90 backdrop-blur">

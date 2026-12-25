@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageSchema from '../../components/PageSchema.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { caseStudies } from '../../data/proof';
+import { SIGNUP_URL } from '../../config';
+
+const description = 'How organizers run their events on EventLantern, in their own words: what they used before, what they used, and what they would do differently.';
+---
+
+<BaseLayout
+  title="Case Studies | EventLantern"
+  description={description}
+  breadcrumbs={[{ name: 'Case studies', href: '/company/case-studies' }]}
+>
+  <PageSchema type="CollectionPage" headline="EventLantern case studies" description={description} />
+  <PageHero eyebrow="Case studies" title="Real events, told by the organizers." lede="What they used before, how the event went, and what they would do differently.">
+    <a href={SIGNUP_URL} class="btn btn-primary">Start free</a>
+  </PageHero>
+
+  <section class="py-20 sm:py-24">
+    <ul class="mx-auto max-w-7xl space-y-6 px-5 sm:px-8">
+      {caseStudies.map((study) => (
+        <li data-reveal>
+          <a href={`/case-studies/${study.slug}`} class="block rounded-2xl border border-rule bg-paper p-7 transition-colors hover:border-brass sm:p-10" aria-labelledby={`${study.slug}-title`}>
+            <p class="eyebrow">{study.organization} · {study.eventDate}</p>
+            <h2 id={`${study.slug}-title`} class="mt-4 max-w-3xl text-2xl font-semibold leading-snug sm:text-3xl">{study.title}</h2>
+            <p class="mt-4 max-w-2xl text-lg leading-8 text-ink-soft">{study.lede}</p>
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-6">
+              <span class="flex items-center gap-3">
+                {study.person.photo && <img src={study.person.photo} alt="" width="48" height="48" loading="lazy" class="h-12 w-12 rounded-full object-cover" />}
+                <span>
+                  <span class="block font-semibold">{study.person.name}</span>
+                  <span class="block text-sm text-ink-soft">{study.person.role}</span>
+                </span>
+              </span>
+              <span class="font-semibold">Read their story <span class="text-brass-text" aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CtaBand title="See your whole event in one place." subtitle="Create your first event without a sales call or a credit card." />
+</BaseLayout>

@@ -24,6 +24,7 @@ Key facts:
 
 ## Case studies
 
+- [All case studies](https://eventlantern.com/company/case-studies): How organizers run events on EventLantern.
 - [Groundswell Startups](https://eventlantern.com/case-studies/groundswell-startups): How a startup incubator ran Pitch the Future on EventLantern, with over 100 RSVPs.
 
 ## Solutions

@@ -17,7 +17,7 @@ const { study } = Astro.props;
   title={`${study.organization} Case Study | EventLantern`}
   description={study.description}
   type="article"
-  breadcrumbs={[{ name: study.organization, href: `/case-studies/${study.slug}` }]}
+  breadcrumbs={[{ name: 'Case studies', href: '/company/case-studies' }, { name: study.organization, href: `/case-studies/${study.slug}` }]}
 >
   <PageSchema type="Article" headline={study.title} description={study.description} />
   <PageHero eyebrow={`Case study · ${study.eventDate}`} title={study.title} lede={study.lede}>
