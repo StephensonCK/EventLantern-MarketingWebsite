@@ -9,7 +9,7 @@ const cache = new Map();
 
 function sourceFiles(route) {
   const path = route.replace(/^\/|\/$/g, '');
-  const dynamic = path.match(/^(solutions|resources)\/.+/);
+  const dynamic = path.match(/^(solutions|resources|case-studies)\/.+/);
   const candidates = dynamic
     ? [`src/pages/${dynamic[1]}/[slug].astro`]
     : [`src/pages/${path || 'index'}.astro`, `src/pages/${path}/index.astro`];

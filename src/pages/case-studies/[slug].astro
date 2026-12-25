@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageSchema from '../../components/PageSchema.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { caseStudies } from '../../data/proof';
+import { SIGNUP_URL } from '../../config';
+
+export function getStaticPaths() {
+  return caseStudies.map((study) => ({ params: { slug: study.slug }, props: { study } }));
+}
+
+const { study } = Astro.props;
+---
+
+<BaseLayout
+  title={`${study.organization} Case Study | EventLantern`}
+  description={study.description}
+  type="article"
+  breadcrumbs={[{ name: study.organization, href: `/case-studies/${study.slug}` }]}
+>
+  <PageSchema type="Article" headline={study.title} description={study.description} />
+  <PageHero eyebrow={`Case study · ${study.eventDate}`} title={study.title} lede={study.lede}>
+    <a href={SIGNUP_URL} class="btn btn-primary">Start free</a>
+  </PageHero>
+
+  <div class="py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      {study.sections.map((section) => (
+        <section class="grid gap-4 border-t border-rule py-10 lg:grid-cols-12 lg:gap-12" data-reveal>
+          <h2 class="text-xl font-semibold lg:col-span-4">{section.title}</h2>
+          <div class="max-w-2xl text-lg leading-8 text-ink-soft lg:col-span-8">
+            <p>{section.body}</p>
+            {section.quote && <blockquote class="mt-6 border-l-2 border-brass pl-5 text-ink">“{section.quote}”</blockquote>}
+          </div>
+        </section>
+      ))}
+      <section class="grid gap-4 border-y border-rule py-10 lg:grid-cols-12 lg:gap-12" data-reveal>
+        <h2 class="text-xl font-semibold lg:col-span-4">What they used</h2>
+        <ul class="flex flex-wrap gap-2 lg:col-span-8">
+          {study.modules.map((module) => <li class="rounded-full border border-rule px-4 py-1.5 text-sm font-semibold">{module}</li>)}
+        </ul>
+      </section>
+
+      <figure class="mt-16 max-w-4xl" data-reveal>
+        <blockquote class="text-2xl font-semibold leading-snug sm:text-3xl">“{study.quote}”</blockquote>
+        <figcaption class="mt-8 flex items-center gap-4">
+          {study.person.photo && (
+            <img src={study.person.photo} alt="" width="56" height="56" loading="lazy" class="h-14 w-14 rounded-full object-cover" />
+          )}
+          <span>
+            <span class="block font-semibold">{study.person.name}</span>
+            <span class="block text-sm text-ink-soft">{study.person.role}, {study.organization}</span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <CtaBand title="See your whole event in one place." subtitle="Create your first event without a sales call or a credit card." />
+</BaseLayout>

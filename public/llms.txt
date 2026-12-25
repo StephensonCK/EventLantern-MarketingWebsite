@@ -22,6 +22,10 @@ Key facts:
 - [EventLantern vs Accelevents](https://eventlantern.com/eventlantern-vs-accelevents): Published pricing, add-ons, and where each fits, as of December 2026.
 - [EventLantern vs Swoogo](https://eventlantern.com/eventlantern-vs-swoogo): Published pricing, limits, and where each fits, as of December 2026.
 
+## Case studies
+
+- [Groundswell Startups](https://eventlantern.com/case-studies/groundswell-startups): How a startup incubator ran Pitch the Future on EventLantern, with over 100 RSVPs.
+
 ## Solutions
 
 - [All solutions](https://eventlantern.com/solutions): Explore conference management, registration, virtual and hybrid events, partnerships, check-in, event websites, and smaller gatherings.

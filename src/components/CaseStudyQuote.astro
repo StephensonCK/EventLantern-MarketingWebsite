@@ -1,0 +1,26 @@
+---
+import { caseStudies } from '../data/proof';
+
+const study = caseStudies[0];
+---
+
+{
+  study && (
+    <section class="border-t border-rule py-24 sm:py-28">
+      <figure class="mx-auto max-w-7xl px-5 sm:px-8" data-reveal>
+        <p class="eyebrow">{study.organization}</p>
+        <blockquote class="mt-6 max-w-4xl text-2xl font-semibold leading-snug sm:text-3xl">“{study.quote}”</blockquote>
+        <figcaption class="mt-8 flex items-center gap-4">
+          {study.person.photo && (
+            <img src={study.person.photo} alt="" width="56" height="56" loading="lazy" class="h-14 w-14 rounded-full object-cover" />
+          )}
+          <span>
+            <span class="block font-semibold">{study.person.name}</span>
+            <span class="block text-sm text-ink-soft">{study.person.role}, {study.organization}</span>
+          </span>
+        </figcaption>
+        <a href={`/case-studies/${study.slug}`} class="link mt-8 inline-block">Read their story</a>
+      </figure>
+    </section>
+  )
+}

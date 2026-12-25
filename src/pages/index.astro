@@ -17,6 +17,8 @@ import sponsorsShot from '../assets/product/sponsors.png';
 import eventWebsiteShot from '../assets/product/event-website.png';
 import type { LogoName } from '../lib/logos';
 import { SIGNUP_URL } from '../config';
+import CaseStudyQuote from '../components/CaseStudyQuote.astro';
+import { setupFaq } from '../data/setup-faq';
 
 const tools: { name: string; logo: LogoName }[] = [
   { name: 'Zoom', logo: 'zoom' },
@@ -46,6 +48,7 @@ const faqs = [
     answer:
       'Yes. The Free plan lets you run one active event with up to 50 attendees, no credit card required. It includes core features like session scheduling, QR check-in, badge printing, and an attendee portal.',
   },
+  setupFaq,
   {
     question: 'Can I run virtual or hybrid events?',
     answer:
@@ -324,6 +327,7 @@ const appSchema = {
     </div>
   </section>
 
+  <CaseStudyQuote />
   <Testimonials />
   <ThirdPartyProof />
 

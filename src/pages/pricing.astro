@@ -7,6 +7,7 @@ import PlanCards from '../components/PlanCards.astro';
 import PlanMatrix from '../components/PlanMatrix.astro';
 import { SIGNUP_URL, SITE_URL } from '../config';
 import { plans } from '../data/pricing';
+import { setupFaq } from '../data/setup-faq';
 
 const faqs = [
   {
@@ -24,6 +25,7 @@ const faqs = [
     answer:
       'Yes. The Free plan covers one active event with up to 50 attendees, with no credit card required. It includes session scheduling, speaker management, QR code check-in, badge printing, an attendee portal, surveys, and virtual and hybrid events.',
   },
+  setupFaq,
   {
     question: 'Does EventLantern charge a fee on ticket sales?',
     answer:
