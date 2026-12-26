@@ -1,6 +1,7 @@
 ---
 import { SIGNUP_URL, TERMS_URL, PRIVACY_URL, SOCIAL, CONTACT_EMAIL } from '../config';
 import { founder } from '../data/proof';
+import { solutionLinks } from '../data/nav';
 
 const columns = [
   {
@@ -14,15 +15,7 @@ const columns = [
   },
   {
     heading: 'Solutions',
-    links: [
-      { label: 'Conference management', href: '/solutions/conference-management-software' },
-      { label: 'Registration and ticketing', href: '/solutions/event-registration-software' },
-      { label: 'Virtual and hybrid events', href: '/solutions/virtual-and-hybrid-event-software' },
-      { label: 'Sponsors and exhibitors', href: '/solutions/sponsor-and-exhibitor-management-software' },
-      { label: 'Check-in and badges', href: '/solutions/event-check-in-and-badge-printing' },
-      { label: 'Event websites', href: '/solutions/event-website-builder' },
-      { label: 'Meetups and workshops', href: '/solutions/meetup-and-workshop-management-software' },
-    ],
+    links: solutionLinks,
   },
   {
     heading: 'Company',

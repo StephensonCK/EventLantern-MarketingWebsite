@@ -1,102 +1,157 @@
 ---
 import { LOGIN_URL, SIGNUP_URL } from '../config';
+import { navGroups } from '../data/nav';
 
-const links = [
-  { label: 'Platform', href: '/#features' },
-  { label: 'Solutions', href: '/solutions' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Resources', href: '/resources' },
-  { label: 'Company', href: '/about' },
-];
-const moreLinks = [
-  { label: 'Case studies', href: '/company/case-studies' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Why EventLantern', href: '/why' },
-  { label: 'Integrations', href: '/integrations' },
-  { label: 'Security', href: '/security' },
-  { label: 'Contact', href: '/contact' },
-];
-const path = Astro.url.pathname;
-const isCurrent = (href: string) => href === '/#features' ? path === '/' : ['/solutions', '/resources'].includes(href) ? path.startsWith(href) : href === '/about' ? (['/about', '/why', '/security'].includes(path) || /^\/(company\/)?case-studies/.test(path)) : path === href;
+// The built pages are served with a trailing slash; the menu hrefs have none.
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const current = (href: string) => (href === path || (href === '/#features' && path === '/') ? 'page' : undefined);
+
+const chevron = 'M6 9l6 6 6-6';
+const topLevel =
+  'flex min-h-11 items-center gap-1 text-sm font-semibold text-ink-soft transition-colors hover:text-ink';
+const underline = 'border-b-2 border-transparent pb-1';
+const panelLink =
+  'flex min-h-11 items-center rounded-control px-3 text-sm font-medium text-ink transition-colors hover:bg-paper-deep aria-[current=page]:font-semibold aria-[current=page]:text-brass-text';
 ---
 
 <header class="sticky top-0 z-40 border-b border-rule/70 bg-ivory/90 backdrop-blur">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3.5 sm:px-8" aria-label="Main">
-    <a href="/" aria-label="EventLantern home" class="shrink-0">
-      <img src="/logo.svg" alt="EventLantern" class="h-9 w-auto" width="150" height="37" />
+  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3.5 sm:gap-6 sm:px-8" aria-label="Main">
+    <a href="/" aria-label="EventLantern home" class="min-w-0">
+      <img src="/logo.svg" alt="EventLantern" class="h-9 w-auto object-contain object-left" width="150" height="37" />
     </a>
 
     <ul class="hidden items-center gap-5 lg:flex xl:gap-8">
       {
-        links.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              aria-current={isCurrent(link.href) ? 'page' : undefined}
-              class="border-b-2 border-transparent pb-1 text-sm font-semibold text-ink-soft transition-colors hover:text-ink aria-[current=page]:border-brass aria-[current=page]:text-ink"
-            >
-              {link.label}
-            </a>
-          </li>
-        ))
+        navGroups.map((group) => {
+          const inSection = group.matches(path);
+          return (
+            <li class:list={[group.links?.length && group.links.length > 5 ? '' : 'relative']}>
+              {group.links ? (
+                <details name="main-nav" data-nav-group class="group">
+                  <summary
+                    data-current={inSection ? '' : undefined}
+                    class={`${topLevel} cursor-pointer list-none group-open:text-ink data-current:text-ink [&::-webkit-details-marker]:hidden`}
+                  >
+                    <span class:list={[underline, inSection && '!border-brass']}>{group.label}</span>
+                    {inSection && <span class="sr-only">(current section)</span>}
+                    <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={chevron} />
+                    </svg>
+                  </summary>
+                  <ul
+                    class:list={[
+                      'absolute top-full z-10 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-surface border border-rule bg-paper p-2 shadow-lg shadow-ink/10',
+                      group.links.length > 5
+                        ? 'left-1/2 grid w-[32rem] -translate-x-1/2 grid-cols-2 gap-x-2'
+                        : 'w-60',
+                      group.label === 'Company' ? 'right-0' : group.links.length > 5 ? '' : '-left-3',
+                    ]}
+                  >
+                    {group.links.map((link) => (
+                      <li class:list={[link.divider && 'col-span-full mt-1 border-t border-rule pt-1']}>
+                        <a href={link.href} aria-current={current(link.href)} class={panelLink}>{link.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <a href={group.href} aria-current={current(group.href!)} class={`${topLevel} aria-[current=page]:text-ink`}>
+                  <span class:list={[underline, inSection && '!border-brass']}>{group.label}</span>
+                </a>
+              )}
+            </li>
+          );
+        })
       }
     </ul>
 
-    <div class="flex items-center gap-3">
+    <div class="flex shrink-0 items-center gap-1 sm:gap-3">
       <a href={LOGIN_URL} class="hidden text-sm font-semibold text-ink-soft transition-colors hover:text-ink sm:inline">Sign in</a>
-      <a href={SIGNUP_URL} class="btn btn-primary min-h-11 !px-5 !py-2.5 text-sm">Start free</a>
-      <button
-        id="menu-toggle"
-        type="button"
-        class="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-ink lg:hidden"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        aria-label="Open menu"
-      >
-        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path class="menu-open" d="M4 7h16M4 12h16M4 17h16"></path>
-          <path class="menu-close hidden" d="M6 6l12 12M18 6L6 18"></path>
-        </svg>
-      </button>
+      <a href={SIGNUP_URL} class="btn btn-primary min-h-11 !px-4 !py-2.5 text-sm whitespace-nowrap sm:!px-5">Start free</a>
+
+      <details id="mobile-menu" class="group/menu lg:hidden">
+        <summary
+          class="-mr-2 flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md text-ink [&::-webkit-details-marker]:hidden"
+          aria-label="Menu"
+        >
+          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path class="group-open/menu:hidden" d="M4 7h16M4 12h16M4 17h16"></path>
+            <path class="hidden group-open/menu:block" d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </summary>
+        <div class="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-y border-rule bg-ivory">
+          <ul class="mx-auto max-w-7xl px-5 py-2 sm:px-8">
+            {
+              navGroups.map((group) => {
+                const inSection = group.matches(path);
+                return (
+                  <li class="border-b border-rule/70 last:border-0">
+                    {group.links ? (
+                      <details class="group" open={inSection && path !== '/'}>
+                        <summary class:list={['flex min-h-12 cursor-pointer list-none items-center justify-between text-base font-semibold [&::-webkit-details-marker]:hidden', inSection ? 'text-brass-text' : 'text-ink']}>
+                          <span>
+                            {group.label}
+                            {inSection && <span class="sr-only"> (current section)</span>}
+                          </span>
+                          <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d={chevron} />
+                          </svg>
+                        </summary>
+                        <ul class="pb-2">
+                          {group.links.map((link) => (
+                            <li class:list={[link.divider && 'mt-1 border-t border-rule/70 pt-1']}>
+                              <a href={link.href} aria-current={current(link.href)} class={panelLink}>{link.label}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : (
+                      <a href={group.href} aria-current={current(group.href!)} class="flex min-h-12 items-center text-base font-semibold text-ink aria-[current=page]:text-brass-text">{group.label}</a>
+                    )}
+                  </li>
+                );
+              })
+            }
+            <li class="border-t border-rule/70 sm:hidden">
+              <a href={LOGIN_URL} class="flex min-h-12 items-center text-base font-semibold text-ink">Sign in</a>
+            </li>
+          </ul>
+        </div>
+      </details>
     </div>
   </nav>
-
-  <div id="mobile-menu" class="hidden border-t border-rule bg-ivory lg:hidden">
-    <ul class="mx-auto max-w-7xl px-5 py-3 sm:px-8">
-      {
-        links.map((link) => (
-          <li class="border-b border-rule/70 last:border-0">
-            <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined} class="block py-3.5 text-base font-semibold text-ink aria-[current=page]:text-brass-text">{link.label}</a>
-          </li>
-        ))
-      }
-      <li class="pt-4 font-mono text-xs font-medium text-brass-text">More</li>
-      {moreLinks.map((link) => (
-        <li class="border-b border-rule/70 last:border-0">
-          <a href={link.href} class="block py-3 text-sm font-medium text-ink-soft">{link.label}</a>
-        </li>
-      ))}
-      <li><a href={LOGIN_URL} class="block py-3 text-sm font-semibold text-ink sm:hidden">Sign in</a></li>
-    </ul>
-  </div>
 </header>
 
 <script>
-  const toggle = document.getElementById('menu-toggle');
-  const menu = document.getElementById('mobile-menu');
+  // The menus open and close without this; it adds the dismissals <details> lacks.
+  const mobile = document.querySelector<HTMLDetailsElement>('#mobile-menu');
+  const desktop = [...document.querySelectorAll<HTMLDetailsElement>('[data-nav-group]')];
+  const menus = mobile ? [...desktop, mobile] : desktop;
 
-  function setOpen(open: boolean) {
-    if (!toggle || !menu) return;
-    menu.classList.toggle('hidden', !open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    toggle.querySelector('.menu-open')?.classList.toggle('hidden', open);
-    toggle.querySelector('.menu-close')?.classList.toggle('hidden', !open);
+  for (const menu of menus) {
+    // Fallback for browsers without exclusive <details name>.
+    menu.addEventListener('toggle', () => {
+      if (menu.open) menus.filter((other) => other !== menu).forEach((other) => (other.open = false));
+    });
+    menu.addEventListener('focusout', (e) => {
+      if (e.relatedTarget instanceof Node && !menu.contains(e.relatedTarget)) menu.open = false;
+    });
+    // /#features on the home page scrolls without loading a new page.
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
   }
 
-  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('click', (e) => {
+    menus.filter((menu) => !menu.contains(e.target as Node)).forEach((menu) => (menu.open = false));
+  });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setOpen(false);
+    if (e.key !== 'Escape') return;
+    const open = menus.find((menu) => menu.open);
+    if (!open) return;
+    open.open = false;
+    open.querySelector('summary')?.focus();
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches && mobile) mobile.open = false;
+    if (!e.matches) desktop.forEach((menu) => (menu.open = false));
   });
 </script>
