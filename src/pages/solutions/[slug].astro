@@ -30,6 +30,8 @@ const pageSchema = {
 <BaseLayout
   title={solution.title}
   description={solution.description}
+  image={solution.socialImage && new URL(solution.socialImage.path, SITE_URL).toString()}
+  imageAlt={solution.socialImage?.alt}
   breadcrumbs={[
     { name: 'Solutions', href: '/solutions' },
     { name: solution.label, href: `/solutions/${solution.slug}` },

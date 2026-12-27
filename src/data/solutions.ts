@@ -22,6 +22,8 @@ export interface Solution {
   sections: { title: string; body: string }[];
   points: { title: string; description: string }[];
   plan: string;
+  /** Page-specific share image: a 1200x630 file in public/. The site image is used otherwise. */
+  socialImage?: { path: string; alt: string };
   /** Product screens, shown in order with their caption as the heading. */
   screenshots?: { image: ImageMetadata; alt: string; caption: string }[];
   faqs: { question: string; answer: string }[];
@@ -290,6 +292,10 @@ export const solutions: Solution[] = [
         body: 'Share a view-only link with your printer, print a numbered map for setup, or download the sign list as an Excel file.',
       },
     ],
+    socialImage: {
+      path: '/og/signage-planning.png',
+      alt: 'EventLantern event signage planning: a floor plan with numbered sign pins. Every sign. The right place.',
+    },
     screenshots: [
       {
         image: signageOverview,
