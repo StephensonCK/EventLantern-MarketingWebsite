@@ -1,6 +1,12 @@
 // Keyword-targeted solution pages. Every claim here must match the feature list and plan matrix
 // in src/data/pricing.ts and the home page; do not add capabilities the product does not ship.
 
+import type { ImageMetadata } from 'astro';
+import signageOverview from '../assets/product/signage-overview.webp';
+import signageDetails from '../assets/product/signage-details.webp';
+import signageMap from '../assets/product/signage-map.webp';
+import signagePrinter from '../assets/product/signage-printer.webp';
+
 export interface Solution {
   slug: string;
   /** Short label for navigation and cross-links. */
@@ -16,6 +22,8 @@ export interface Solution {
   sections: { title: string; body: string }[];
   points: { title: string; description: string }[];
   plan: string;
+  /** Product screens, shown in order with their caption as the heading. */
+  screenshots?: { image: ImageMetadata; alt: string; caption: string }[];
   faqs: { question: string; answer: string }[];
 }
 
@@ -254,6 +262,86 @@ export const solutions: Solution[] = [
       {
         question: 'Can I brand the badges?',
         answer: 'Yes. Badges carry QR codes and your branding, using the logo, brand colors, and font settings of your event.',
+      },
+    ],
+  },
+  {
+    slug: 'event-signage-planning',
+    label: 'Signage planning',
+    title: 'Event Signage Planning Software | EventLantern',
+    description:
+      'Plan event signage on your venue floor plans: place numbered pins, attach artwork, track progress, and share a view-only plan with your printer. Start free.',
+    eyebrow: 'Event signage planning',
+    h1: 'Every sign. The right place. One connected plan.',
+    lede: 'Plan your event signage without the scattered spreadsheets. Upload floor plans, mark where every sign goes, attach artwork, and track progress from To Do to Done.',
+    intro:
+      'EventLantern brings sign placement, artwork, and progress into the same app you already use to manage your event. It is more than a marked-up floor plan: each sign can connect to a session, sponsor, or exhibitor, so your team knows what that sign supports.',
+    sections: [
+      {
+        title: 'Show where each sign goes',
+        body: 'Upload a floor plan for each floor, hall, or outdoor area. Click to place numbered pins, drag to reposition them, and zoom in on busy spots.',
+      },
+      {
+        title: 'See what still needs finishing',
+        body: 'Move each sign from To Do to In Progress to Done. Colored pins and a completion count show what is left.',
+      },
+      {
+        title: 'Hand off a clear plan',
+        body: 'Share a view-only link with your printer, print a numbered map for setup, or download the sign list as an Excel file.',
+      },
+    ],
+    screenshots: [
+      {
+        image: signageOverview,
+        caption: 'See where every sign goes, and what still needs finishing.',
+        alt: 'Signage planning view for the sample Meridian Design Summit: a floor plan with numbered, color-coded pins above a searchable list of six signs',
+      },
+      {
+        image: signageDetails,
+        caption: 'Keep placement, artwork, and sponsor context together.',
+        alt: 'Details panel for a sponsor lounge banner showing its location, status, linked sponsor, artwork preview, and notes',
+      },
+      {
+        image: signageMap,
+        caption: 'Give your onsite team a numbered placement guide.',
+        alt: 'Printable signage map for the Main Hall with numbered pins and a matching table of signs',
+      },
+      {
+        image: signagePrinter,
+        caption: 'Share the signage plan, not your private event information.',
+        alt: 'View-only printer page showing the floor plan, sign cards, and an artwork download',
+      },
+    ],
+    points: [
+      { title: 'Multiple floor plans', description: 'Plan separate floors, halls, and outdoor areas without squeezing everything onto one map.' },
+      { title: 'Sign details', description: 'Keep a name, location, and internal notes with each sign.' },
+      { title: 'Artwork', description: 'Attach the design file to its location. Images are previewed, and PDFs can be attached too.' },
+      { title: 'Linked event records', description: 'Connect each sign to one session, sponsor, or exhibitor.' },
+      { title: 'Search, filter, and sort', description: 'Find unfinished signs, or signs tied to a particular type of event record.' },
+      { title: 'Excel sign list', description: 'Floor plan, name, location, status, notes, linked item, and artwork filename in one file.' },
+      { title: 'Printable map', description: 'A numbered placement map with a matching sign legend for onsite setup.' },
+      { title: 'View-only printer link', description: 'Your printer sees maps, signs, and attached artwork without creating an account.' },
+    ],
+    plan: 'Signage Planning is included on every plan, including Free. Linking signs to sponsors and exhibitors uses the Professional partner tools. Linking signs to sessions is available on every plan.',
+    faqs: [
+      {
+        question: 'Which plans include Signage Planning?',
+        answer:
+          'Every plan, including Free. Linking signs to sessions is available on every plan. Linking signs to sponsors and exhibitors uses the Professional partner tools.',
+      },
+      {
+        question: 'What can my printer see through the share link?',
+        answer:
+          'Anyone with the link can view the signage plan and attached artwork, but cannot edit it. Internal notes, attendee information, and sponsor and exhibitor contact details are left out. You can turn the link off or replace it when access is no longer needed.',
+      },
+      {
+        question: 'Does EventLantern design or print the signs?',
+        answer:
+          'No. Signage Planning covers planning and vendor handoff. You attach your own artwork and work with your own printer.',
+      },
+      {
+        question: 'Who on my team can manage signage?',
+        answer: 'Organization Admins and Members can manage signage.',
       },
     ],
   },

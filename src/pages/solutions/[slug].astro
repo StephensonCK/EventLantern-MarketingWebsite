@@ -6,6 +6,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { solutions } from '../../data/solutions';
 import { SIGNUP_URL, SITE_URL } from '../../config';
 import { resources } from '../../data/resources';
+import { Image } from 'astro:assets';
 
 export function getStaticPaths() {
   return solutions.map((solution) => ({ params: { slug: solution.slug }, props: { solution } }));
@@ -57,6 +58,22 @@ const pageSchema = {
       </div>
     </div>
   </section>
+
+  {solution.screenshots && (
+    <section class="pb-20 sm:pb-24">
+      <div class="mx-auto max-w-5xl space-y-16 px-5 sm:px-8 sm:space-y-24">
+        {solution.screenshots.map((shot) => (
+          <figure data-reveal>
+            <figcaption class="text-xl font-semibold sm:text-2xl">{shot.caption}</figcaption>
+            <a href={shot.image.src} class="product-story-frame mt-5 block" aria-label={`Open full-size screenshot: ${shot.caption}`}>
+              <Image src={shot.image} alt={shot.alt} widths={[720, 1120, shot.image.width]} sizes="(min-width: 1024px) 960px, 100vw" format="webp" class="block h-auto w-full" loading="lazy" />
+            </a>
+          </figure>
+        ))}
+        <p class="font-mono text-xs text-ink-soft">Screens from a sample event with demo data. Select an image to open it full size.</p>
+      </div>
+    </section>
+  )}
 
   <section class="border-y border-rule bg-paper py-20 sm:py-24">
     <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12">

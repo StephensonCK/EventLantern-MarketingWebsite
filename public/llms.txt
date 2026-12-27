@@ -29,12 +29,13 @@ Key facts:
 
 ## Solutions
 
-- [All solutions](https://eventlantern.com/solutions): Explore conference management, registration, virtual and hybrid events, partnerships, check-in, event websites, and smaller gatherings.
+- [All solutions](https://eventlantern.com/solutions): Explore conference management, registration, virtual and hybrid events, partnerships, check-in, signage planning, event websites, and smaller gatherings.
 - [Conference management software](https://eventlantern.com/solutions/conference-management-software): Multi-track scheduling, speakers, registration, check-in, and analytics.
 - [Event registration and ticketing](https://eventlantern.com/solutions/event-registration-software): Custom forms, free and paid tickets, promo codes, and Stripe payments.
 - [Virtual and hybrid events](https://eventlantern.com/solutions/virtual-and-hybrid-event-software): Online and blended events with Zoom and Microsoft Teams.
 - [Sponsor and exhibitor management](https://eventlantern.com/solutions/sponsor-and-exhibitor-management-software): Sponsor pipeline, portals, lead capture, and ROI dashboards.
 - [Check-in and badge printing](https://eventlantern.com/solutions/event-check-in-and-badge-printing): QR code check-in and branded badges.
+- [Event signage planning](https://eventlantern.com/solutions/event-signage-planning): Numbered sign pins on floor plans, artwork, progress tracking, and a view-only printer link. On every plan; linking to sponsors and exhibitors uses the Professional partner tools.
 - [Event website builder](https://eventlantern.com/solutions/event-website-builder): One-click branded public event websites with registration.
 - [Meetup and workshop software](https://eventlantern.com/solutions/meetup-and-workshop-management-software): Free-plan tools for small events.
 

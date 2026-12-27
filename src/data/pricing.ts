@@ -12,6 +12,7 @@ export const matrix: { feature: string; cells: [Cell, Cell, Cell] }[] = [
   { feature: 'Speaker management', cells: [true, true, true] },
   { feature: 'QR code check-in', cells: [true, true, true] },
   { feature: 'Badge printing', cells: [true, true, true] },
+  { feature: 'Signage planning', cells: [true, true, true] },
   { feature: 'Attendee portal', cells: [true, true, true] },
   { feature: 'Surveys and feedback', cells: [true, true, true] },
   { feature: 'Virtual events', cells: [true, true, true] },

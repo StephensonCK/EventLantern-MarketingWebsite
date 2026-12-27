@@ -22,6 +22,7 @@ export const solutionLinks: NavLink[] = [
   { label: 'Virtual and hybrid events', href: '/solutions/virtual-and-hybrid-event-software' },
   { label: 'Sponsors and exhibitors', href: '/solutions/sponsor-and-exhibitor-management-software' },
   { label: 'Check-in and badges', href: '/solutions/event-check-in-and-badge-printing' },
+  { label: 'Signage planning', href: '/solutions/event-signage-planning' },
   { label: 'Event websites', href: '/solutions/event-website-builder' },
   { label: 'Meetups and workshops', href: '/solutions/meetup-and-workshop-management-software' },
 ];

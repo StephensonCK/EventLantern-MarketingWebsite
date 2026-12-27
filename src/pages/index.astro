@@ -15,6 +15,7 @@ import dashboardShot from '../assets/product/dashboard.png';
 import scheduleShot from '../assets/product/schedule.png';
 import sponsorsShot from '../assets/product/sponsors.png';
 import eventWebsiteShot from '../assets/product/event-website.png';
+import signageShot from '../assets/product/signage-overview-crop.webp';
 import type { LogoName } from '../lib/logos';
 import { SIGNUP_URL } from '../config';
 import CaseStudyQuote from '../components/CaseStudyQuote.astro';
@@ -236,6 +237,26 @@ const appSchema = {
           <figure class="product-story-frame product-story-frame-portrait">
             <Image src={eventWebsiteShot} alt="Sample Meridian Design Summit event website with event information, registration, and speaker section" widths={[720, 1120]} sizes="(min-width: 1024px) 640px, 100vw" format="webp" class="block h-auto w-full" loading="lazy" />
             <figcaption class="story-caption">Public event website / Meridian Design Summit</figcaption>
+          </figure>
+        </article>
+
+        <article class="product-story product-story-reverse" data-reveal>
+          <div class="product-story-copy">
+            <span class="story-index">04 / Signage</span>
+            <h3 class="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Every sign. The right place.</h3>
+            <p class="mt-5 text-lg leading-8 text-ink-soft">Mark where each sign goes on your floor plans, attach the artwork, track what is done, and share a view-only plan with your printer. Included on every plan.</p>
+            <ul class="story-points mt-7">
+              <li>Floor plan pins</li>
+              <li>Artwork and progress</li>
+              <li>Printer handoff</li>
+            </ul>
+            <a href="/solutions/event-signage-planning" class="link mt-8 inline-block">Explore signage planning <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="product-story-frame">
+            <div class="product-story-screen">
+              <Image src={signageShot} alt="Floor plan for the sample Meridian Design Summit with numbered signage pins colored by progress" widths={[800, 1171]} sizes="(min-width: 1024px) 760px, 100vw" format="webp" class="block h-auto w-full" loading="lazy" />
+            </div>
+            <figcaption class="story-caption">Signage planning / Meridian Design Summit</figcaption>
           </figure>
         </article>
       </div>
