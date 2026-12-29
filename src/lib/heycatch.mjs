@@ -7,6 +7,8 @@ import sanitizeHtml from 'sanitize-html';
 
 const API_BASE = 'https://api.heycatch.ai/v1';
 const PAGE_SIZE = 50;
+// Articles HeyCatch still returns that must not appear on the site (off topic).
+const HIDDEN_SLUGS = new Set(['speaker-management-systems-hardware-budget-stack']);
 
 if (!process.env.HEYCATCH_API_KEY && existsSync('.env')) process.loadEnvFile('.env');
 
@@ -122,11 +124,10 @@ async function load() {
   for (let offset = 0; offset < 5000; offset += PAGE_SIZE) {
     const data = await request('/articles', { limit: PAGE_SIZE, offset });
     if (!Array.isArray(data?.articles)) throw new Error('HeyCatch /articles returned no "articles" list.');
-    const before = summaries.size;
     for (const item of data.articles) {
-      if (/^[a-z0-9][a-z0-9_-]*$/i.test(item?.slug ?? '') && text(item.title)) summaries.set(item.slug, item);
+      if (/^[a-z0-9][a-z0-9_-]*$/i.test(item?.slug ?? '') && text(item.title) && !HIDDEN_SLUGS.has(item.slug)) summaries.set(item.slug, item);
     }
-    if (summaries.size === before || summaries.size >= (data.total ?? 0)) break;
+    if (data.articles.length === 0 || offset + data.articles.length >= (data.total ?? 0)) break;
   }
 
   const posts = [];
