@@ -52,6 +52,7 @@ public/              Logos, favicons, web manifest, robots.txt, llms.txt, CNAME
 `/blog` is built from the [HeyCatch](https://heycatch.com) API. The build reads `HEYCATCH_API_KEY` (HeyCatch > Settings > Integrations) from a gitignored `.env` file locally and from a GitHub Actions secret in CI. The key is only used at build time and never reaches the browser.
 
 - New or edited articles appear at the next deploy. `deploy.yml` also rebuilds daily; to publish sooner, run it from the Actions tab.
+- The same articles are listed in an RSS feed at `/blog/rss.xml` (`src/pages/blog/rss.xml.ts`), for tools that share new posts, such as to LinkedIn.
 - Without the key, a local build shows an empty blog. In CI the build fails instead, so the last good deploy stays live. The same happens if HeyCatch is unreachable.
 
 ### Common edits
